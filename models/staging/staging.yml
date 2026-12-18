@@ -1,0 +1,180 @@
+version: 2
+
+models:
+  - name: stg_categories
+    description: "Cleaned category data from raw.categories."
+    columns:
+      - name: category_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_customer_addresses
+    description: "Cleaned customer address data from raw.customer_addresses."
+    columns:
+      - name: address_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_customers
+    description: "Cleaned customer data from raw.customers."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for a customer."
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Customer's first name."
+      - name: last_name
+        description: "Customer's last name."
+      - name: email
+        description: "Customer's email address."
+        data_tests:
+          - unique
+      - name: phone
+        description: "Customer's phone number."
+      - name: age
+        description: "Customer's age in years."
+      - name: gender
+        description: "Customer's gender."
+      - name: country
+        description: "Customer's country."
+      - name: state
+        description: "Customer's state or region."
+      - name: city
+        description: "Customer's city."
+      - name: registered_on
+        description: "Date the customer registered."
+      - name: customer_segment
+        description: "Customer's assigned segment."
+        data_tests:
+          - accepted_values:
+              values: ['Bronze', 'Silver', 'Gold', 'Platinum']
+      - name: is_active
+        description: "Whether the customer account is active."
+
+  - name: stg_inventory
+    description: "Cleaned inventory data from raw.inventory."
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: warehouse
+        data_tests:
+          - not_null
+
+  - name: stg_marketing_campaigns
+    description: "Cleaned campaign data from raw.marketing_campaigns."
+    columns:
+      - name: campaign_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_order_items
+    description: "Cleaned order line-item data from raw.order_items."
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: "One row per order, cleaned from raw.orders."
+    columns:
+      - name: order_id
+        description: "Unique identifier for an order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Identifier of the customer who placed the order."
+        data_tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: ordered_at
+        description: "Timestamp when the order was placed."
+      - name: order_status
+        description: "Current status of the order."
+        data_tests:
+          - accepted_values:
+              values: ['completed', 'shipped', 'pending', 'cancelled', 'refunded']
+      - name: subtotal
+        description: "Order subtotal before taxes, shipping, and discounts."
+      - name: tax_amount
+        description: "Tax amount charged for the order."
+      - name: shipping_cost
+        description: "Shipping cost charged for the order."
+      - name: discount_amount
+        description: "Discount amount applied to the order."
+      - name: total_amount
+        description: "Total amount charged for the order."
+      - name: currency
+        description: "Currency used for the order amounts."
+      - name: payment_method
+        description: "Payment method recorded for the order."
+      - name: shipping_address_id
+        description: "Identifier of the order's shipping address."
+      - name: billing_address_id
+        description: "Identifier of the order's billing address."
+      - name: coupon_code
+        description: "Coupon code applied to the order, if any."
+
+  - name: stg_payments
+    description: "Cleaned payment data from raw.payments."
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned product data from raw.products."
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_returns
+    description: "Cleaned return data from raw.returns."
+    columns:
+      - name: return_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_reviews
+    description: "Cleaned product review data from raw.reviews."
+    columns:
+      - name: review_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_shipping
+    description: "Cleaned shipping data from raw.shipping."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_suppliers
+    description: "Cleaned supplier data from raw.suppliers."
+    columns:
+      - name: supplier_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_website_sessions
+    description: "Cleaned website session data from raw.website_sessions."
+    columns:
+      - name: session_id
+        data_tests:
+          - unique
+          - not_null
