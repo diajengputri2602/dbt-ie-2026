@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "Cleaned order line-item data from raw.order_items."
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null

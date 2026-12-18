@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_suppliers
+    description: "Cleaned supplier data from raw.suppliers."
+    columns:
+      - name: supplier_id
+        data_tests:
+          - unique
+          - not_null

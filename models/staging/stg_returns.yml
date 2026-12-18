@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_returns
+    description: "Cleaned return data from raw.returns."
+    columns:
+      - name: return_id
+        data_tests:
+          - unique
+          - not_null

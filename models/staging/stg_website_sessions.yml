@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_website_sessions
+    description: "Cleaned website session data from raw.website_sessions."
+    columns:
+      - name: session_id
+        data_tests:
+          - unique
+          - not_null

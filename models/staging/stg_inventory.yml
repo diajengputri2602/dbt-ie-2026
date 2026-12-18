@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_inventory
+    description: "Cleaned inventory data from raw.inventory."
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: warehouse
+        data_tests:
+          - not_null
