@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_marketing_campaigns
+    description: "Cleaned campaign data from raw.marketing_campaigns."
+    columns:
+      - name: campaign_id
+        data_tests:
+          - unique
+          - not_null

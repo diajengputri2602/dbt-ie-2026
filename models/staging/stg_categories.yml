@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_categories
+    description: "Cleaned category data from raw.categories."
+    columns:
+      - name: category_id
+        data_tests:
+          - unique
+          - not_null

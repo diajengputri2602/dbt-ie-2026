@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: "Cleaned payment data from raw.payments."
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
